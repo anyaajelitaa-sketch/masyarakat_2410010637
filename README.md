@@ -40,16 +40,16 @@ masyarakat_2410010637/
 
 Nama database: **`masyarakat_2410010637`**
 
-| Tabel           | Keterangan                                  | Kolom                       |
-| --------------- | ------------------------------------------- | --------------------------- |
-| `admin`         | Data admin pengelola aplikasi               | [isi sesuai tabel di phpMyAdmin] |
-| `instansi`      | Data instansi tujuan pengaduan              | [isi sesuai tabel di phpMyAdmin] |
-| `kategori`      | Kategori pengaduan                          | [isi sesuai tabel di phpMyAdmin] |
-| `lapor`         | Laporan/pengaduan dari masyarakat           | [isi sesuai tabel di phpMyAdmin] |
-| `pimpinan`      | Data pimpinan instansi                      | [isi sesuai tabel di phpMyAdmin] |
-| `tindak_lanjut` | Tindak lanjut atas laporan yang masuk       | [isi sesuai tabel di phpMyAdmin] |
+| Tabel           | Keterangan                                  | Kolom |
+| --------------- | ------------------------------------------- | ----- |
+| `admin`         | Data admin pengelola aplikasi               | username, password, nama, lembaga |
+| `instansi`      | Data instansi tujuan pengaduan              | id_instansi, nama_instansi, alamat, profil, telp, username, password, id_kategori |
+| `kategori`      | Kategori pengaduan                          | id_kategori, id_instansi, kategori |
+| `lapor`         | Laporan/pengaduan dari masyarakat           | id_lapor, nama_pelapor, alamat, id_kategori, waktu, lokasi, isi, foto, longitude, latitude |
+| `pimpinan`      | Data pimpinan                               | username, password |
+| `tindak_lanjut` | Tindak lanjut atas laporan yang masuk       | id_tindak_lanjut, id_laporan, id_instansi, penyelesaian, status, foto |
 
-Kolom `id_...` yang mengacu ke tabel lain harus sudah ada di tabel induknya.
+Kolom `id_...` yang mengacu ke tabel lain (misalnya `lapor.id_kategori` dan `tindak_lanjut.id_laporan`) harus sudah ada di tabel induknya.
 
 ## Cara menjalankan
 
@@ -72,9 +72,10 @@ Kolom `id_...` yang mengacu ke tabel lain harus sudah ada di tabel induknya.
 
 **Urutan mengisi data.** Karena sebagian tabel mengacu ke tabel lain, isi tabel induk lebih dulu:
 
-1. Admin, Instansi, Kategori, dan Pimpinan
-2. Lapor
-3. Tindak Lanjut
+1. Admin dan Pimpinan
+2. Instansi dan Kategori (saling mengacu lewat `id_kategori` dan `id_instansi`)
+3. Lapor (butuh Kategori)
+4. Tindak Lanjut (butuh Lapor dan Instansi)
 
 **Tombol di tiap form**
 
